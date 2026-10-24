@@ -1,0 +1,177 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply text-ink;
+    line-height: 1.15;
+  }
+  :focus-visible {
+    outline: 3px solid #f5a524;
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  input,
+  select,
+  textarea {
+    @apply text-ink;
+  }
+  ::selection {
+    background: #fbd889;
+    color: #12142b;
+  }
+}
+
+@layer components {
+  .page {
+    @apply mx-auto w-full max-w-page px-4 sm:px-6;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-[10px] px-4 py-2.5 text-[15px] font-semibold leading-none transition-colors disabled:cursor-not-allowed disabled:opacity-55;
+  }
+  .btn-primary {
+    @apply btn bg-marigold text-ink hover:bg-marigold-500;
+  }
+  .btn-dark {
+    @apply btn bg-neel text-white hover:bg-neel-700;
+  }
+  .btn-ghost {
+    @apply btn border border-line bg-white text-ink hover:border-neel-300 hover:bg-neel-50;
+  }
+  .btn-danger {
+    @apply btn border border-sindoor/30 bg-white text-sindoor hover:bg-sindoor-50;
+  }
+  .field {
+    @apply w-full rounded-[10px] border border-line bg-white px-3 py-2.5 text-[15px] outline-none transition placeholder:text-ink-faint focus:border-neel-400 focus:ring-2 focus:ring-neel-100;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-semibold text-ink-soft;
+  }
+  .card {
+    @apply rounded-2xl border border-line bg-white;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1.5 text-sm font-medium text-ink-soft transition hover:border-neel-300;
+  }
+  .chip-on {
+    @apply border-neel bg-neel text-white hover:border-neel;
+  }
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+}
+
+/* Ticket perforation used by the search bar and booking IDs */
+@layer utilities {
+  .perf-x {
+    background-image: radial-gradient(circle, #d6dae6 1.3px, transparent 1.6px);
+    background-size: 8px 8px;
+    background-repeat: repeat-x;
+    background-position: center;
+  }
+  .perf-y {
+    background-image: radial-gradient(circle, #d6dae6 1.3px, transparent 1.6px);
+    background-size: 8px 8px;
+    background-repeat: repeat-y;
+    background-position: center;
+  }
+}
+
+/* Leaflet tweaks */
+.leaflet-container {
+  font-family: Mukta, system-ui, sans-serif;
+  background: #e8ecf4;
+}
+.ss-pin {
+  display: grid;
+  place-items: center;
+  border-radius: 9999px;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 6px rgba(18, 26, 66, 0.35);
+}
+.ss-price-pin {
+  background: #fff;
+  color: #12142b;
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 1;
+  padding: 5px 7px;
+  border-radius: 9999px;
+  border: 1px solid #c9cfe0;
+  box-shadow: 0 2px 6px rgba(18, 26, 66, 0.25);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.ss-price-pin.is-active {
+  background: #1b2559;
+  color: #fff;
+  border-color: #1b2559;
+}
+.ss-me {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #0f766e;
+  border: 3px solid #fff;
+  animation: pulsedot 1.6s ease-out infinite;
+}
+@keyframes pulsedot {
+  0% {
+    box-shadow: 0 0 0 0 rgba(15, 118, 110, 0.55);
+  }
+  100% {
+    box-shadow: 0 0 0 14px rgba(15, 118, 110, 0);
+  }
+}
+.marker-cluster-small,
+.marker-cluster-medium,
+.marker-cluster-large {
+  background-color: rgba(27, 37, 89, 0.18) !important;
+}
+.marker-cluster-small div,
+.marker-cluster-medium div,
+.marker-cluster-large div {
+  background-color: #1b2559 !important;
+  color: #fff !important;
+  font-weight: 700;
+  font-family: Mukta, system-ui, sans-serif;
+}
+.leaflet-popup-content-wrapper {
+  border-radius: 14px;
+  padding: 0;
+  overflow: hidden;
+}
+.leaflet-popup-content {
+  margin: 0 !important;
+  width: 240px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
